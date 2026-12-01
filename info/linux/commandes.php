@@ -665,6 +665,22 @@ BASH
 );?></code></pre>
 
 
+<h3>Terminer un processus</h3>
+
+<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+pgrep my_processus      # retourne le PID depuis le nom de processus
+pgrep -a my_processus   # donne la ligne de commande complète
+pgrep -af my_processus  # matche sur la ligne de commande complète
+kill <PID>              # envoie SIGTERM
+kill -9 <PID>           # envoie SIGKILL (force l'arrêt)
+
+pkill my_processus      # attention va tuer TOUS les processus qui matchent ce nom !
+pkill -x my_processus   # force le match exact
+# possible de passer -9 à pkill aussi
+BASH
+);?></code></pre>
+
+
 
 <?= writeHR() ?>
 

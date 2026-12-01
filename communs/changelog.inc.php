@@ -18,6 +18,7 @@ class GepapirChangelog {
                 'Linux commandes : ajout d\'une section sur la commande mv',
                 'Linux commandes : ajout d\'une section APT',
                 'Linux commandes : compléments grep',
+                'Linux commandes : processus ajout pgrep, kill et pkill',
             ]),
             new ChangelogEntry('2026-10-18', '9.2.1', [
                 'Informatique : "HTML 5 : &lt;br&gt; ou &lt;br/&gt; ?" petites corrections',
