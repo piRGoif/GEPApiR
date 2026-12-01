@@ -15,6 +15,7 @@ class GepapirChangelog {
                 'Linux commandes : déplacement dans processus',
                 'Linux commandes : ajout exécution en parallèle de commandes',
                 'Linux commandes : redirections compléments',
+                'Linux commandes : ajout d\'une section sur la commande mv',
             ]),
             new ChangelogEntry('2026-10-18', '9.2.1', [
                 'Informatique : "HTML 5 : &lt;br&gt; ou &lt;br/&gt; ?" petites corrections',

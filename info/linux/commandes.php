@@ -209,6 +209,26 @@ BASH
     Les paramètres <code>-r</code> et <code>-R</code> sont équivalents, cf <a href="https://manpages.debian.org/trixie/coreutils/cp.1.en.html#R">page man</a>
 </p>
 
+
+<h4>Déplacement répertoires / fichiers</h4>
+
+<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+mv /my_directory target_directory 
+mv file1 file2 file3 file4 target_directory 
+mv *.jpg *.png target_directory 
+
+mv rapport.{txt,md}   # renomme un txt en md
+mv config.yml{,.bak}  # ajoute une extension
+
+mv -v *.log archive/  # affiche chaque fichier déplacé
+
+mv -u file target_directory # ne déplace que si le fichier source est plus récent que la cible
+mv -n file target_directory # n'écrase pas
+
+mv -T dir1 dir2 # renomme dir1 en dir2, échoue si dir2 existe (sans le -T on aurait déplacé dir1 dans dir2)
+mv -t target_directory file1 file2 # utile pour passer à xargs ou find par exemple !
+BASH
+);?></code></pre>
 <h4>Liens symboliques</h4>
 
 <p>Création lien symbolique :</p>
