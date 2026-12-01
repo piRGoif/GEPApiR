@@ -229,6 +229,8 @@ mv -T dir1 dir2 # renomme dir1 en dir2, échoue si dir2 existe (sans le -T on au
 mv -t target_directory file1 file2 # utile pour passer à xargs ou find par exemple !
 BASH
 );?></code></pre>
+
+
 <h4>Liens symboliques</h4>
 
 <p>Création lien symbolique :</p>
@@ -419,7 +421,7 @@ BASH
 
 <pre><code class="bash">df -i</code></pre>
 
-<h4>Commandes de suppression</h4>
+<h4 id="menage_suppr">Commandes de suppression</h4>
 
 <p>Suppression de répertoire (paramètre <code>r</code>=récursif, <code>f</code>=force) :</p>
 
@@ -442,9 +444,10 @@ docker image prune -a
 
 docker rmi <id_ou_tag>
 
-# 3️⃣ apt
-sudo apt autoremove
-sudo apt autoclean
+# 3️⃣ apt (cf chapitre APT plus bas)
+sudo apt autoremove --purge  # supprime les dépendances plus nécessaires
+sudo apt autopurge           # identique au précédent
+sudo apt autoclean           # supprime le cache de téléchargement dans /var/cache/apt/archives/
 # on peut avoir par exemple sa partition /boot qui déborde suite à une maj de noyau
 
 # 4️⃣ autre
@@ -591,6 +594,22 @@ sudo systemctl start mariadb apache2
 sudo systemctl status mariadb apache2
 BASH
 );?></code></pre>
+
+
+<h3 id="apt">APT</h3>
+
+<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+apt update  # vérifie les maj disponibles sur les dépôts configurés
+apt list --upgradable
+apt upgrade # lance les maj disponibles
+
+apt install needrestart # package très pratique pour être informé de la nécessite de reboot après maj
+BASH
+);?></code></pre>
+
+<p class="callout" data-variant="tip">
+    A voir aussi les commandes de nettoyage 🧹 dans le chapitre "<a href="#menage_suppr">Ménage disque</a>" ci-dessus.
+</p>
 
 
 
