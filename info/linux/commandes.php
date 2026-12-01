@@ -301,10 +301,9 @@ cd $OLDPWD # idem mais avec var d'env
 
 <h2>Recherche fichiers</h2>
 
-<h3 id="find">Find</h3>
+<h3 id="find">Find : trouver à partir de métadonnées</h3>
 
-<p>Un outil destiné à trouver des fichiers à partir de leurs attributs.<br>
-Les options :</p>
+<p>Les options :</p>
 
 <ul>
 <li><code>mtime</code> : modification en jour</li>
@@ -341,20 +340,21 @@ BASH
     Pour aller plus loin, le toujours excellent Stéphane Robert a une page parfaite sur l'outil : <a href="https://blog.stephane-robert.info/docs/admin-serveurs/linux/find/">Maîtriser Find : Recherche Linux efficace</a>
 </p>
 
-<h3 id="grep">Grep</h3>
-
-<p>Cet outil-ci est destiné à trouver des fichiers à partir de leur contenu.</p>
+<h3 id="grep">Grep : trouver avec le contenu des fichiers</h3>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
 grep "<chaine>" <sources_sep_space>
 grep -l <chaine> <file>
 grep -rn <file> -e "<pattern>"
-# l = liste fichiers
+# l = liste fichiers (sans ce paramètre on aura le nom de fichier et la ligne avec chaque match)
 # r = recursive
 # i = not case sensitive
 # n = affiche le no de ligne
 # C n = affiche n lignes avant et après l'occurrence
 # c = compte le nb d'occurrences, liste chaque fichier
+
+grep -v "<chaine>" <file>     # inverse le résultat, affiche les lignes ne contenant pas la chaine
+grep -vE '1.1.1.1|MxToolbox'  # extended regexp, permet le "|"
 
 # Déplacer les fichiers trouvés :
 grep -lir <chaine>" <source> | xargs mv -t <dest>
