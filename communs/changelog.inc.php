@@ -9,7 +9,8 @@ class GepapirChangelog {
     public static function getChangelogEntries()
     {
         return [
-            new ChangelogEntry('2026-10-18', '9.2.2', [
+            new ChangelogEntry('2026-10-18', '9.3.1', [
+                'ToC : titres principaux en gras pour une meilleure lisibilité',
                 'Corrections de prb de validation HTML',
             ]),
             new ChangelogEntry('2026-10-18', '9.2.1', [
