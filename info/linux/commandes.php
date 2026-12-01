@@ -132,10 +132,11 @@ BASH
 <h4>Redirections</h4>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
-echo "Hello world" > fichier.txt # écrase
-echo "Ligne 2" >> fichier.txt # ajoute à la fin
+echo "Hello world" > fichier.txt  # écrase
+echo "Ligne 2" >> fichier.txt     # ajoute à la fin (append)
 
-commande > output.log 2>&1 # redirige stdout ET stderr vers output.log
+commande 2> errors.log      # redirige stderr uniquement
+commande > output.log 2>&1  # redirige stdout ET stderr vers output.log
 BASH
 );?></code></pre>
 
