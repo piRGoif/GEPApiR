@@ -1,6 +1,6 @@
 <?php ob_start('ob_gzhandler');
 $date_creation = "26/10/2025";
-$date_maj = "17/10/2026";
+$date_maj = "01/12/2026";
 
 // NAVIGATION
 $RelBasePath = "../../";
@@ -572,22 +572,6 @@ BASH
 );?></code></pre>
 
 
-<h3 id="cmd_chain">Enchaînement de commandes</h3>
-
-<p>Particulièrement utile dans un DockerFile ou pour une CI !</p>
-
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
-commande & # lance en arrière plan
-commande1 && commande2 && commande3 # chaîne plusieurs commandes, arrêt si erreur
-commande1 || commande2 || commande 3 # chaîne plusieurs commande, arrêt si succès
-commande1 ; commande2 ; commande3 # chaine quelque soit le code de retour
-
-echo $? # code retour dernière commande (BASH)
-echo $status # idem dans Fish
-BASH
-);?></code></pre>
-
-
 
 <?= writeHR() ?>
 
@@ -622,6 +606,23 @@ htop -F borg # directement positionné sur un processus précis
 
 iotop # idem pour les I/O !
 </code></pre>
+
+
+<h3 id="cmd_chain">Enchaînement de commandes</h3>
+
+<p>Particulièrement utile dans un DockerFile ou pour une CI !</p>
+
+<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+commande &                            # 😴 lance en arrière plan
+commande1 & commande2 & commande3     # 🔃 lancement en parallèle
+commande1 && commande2 && commande3   # 🛑 chaîne plusieurs commandes, arrêt si erreur
+commande1 || commande2 || commande 3  # 🥳 chaîne plusieurs commande, arrêt si succès
+commande1 ; commande2 ; commande3     # ⏩ chaîne quelque soit le code de retour
+
+echo $?       # code retour dernière commande (BASH)
+echo $status  # idem dans Fish
+BASH
+);?></code></pre>
 
 
 
