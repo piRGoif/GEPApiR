@@ -22,6 +22,7 @@ class GepapirChangelog {
                 'Linux commandes : compléments grep',
                 'Linux commandes : processus ajout pgrep, kill et pkill',
                 'Linux commandes : serveur ajout ports ouverts',
+                'Linux commandes : ctrl+z et fg',
             ]),
             new ChangelogEntry('2026-10-18', '9.2.1', [
                 'Informatique : "HTML 5 : &lt;br&gt; ou &lt;br/&gt; ?" petites corrections',

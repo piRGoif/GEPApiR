@@ -732,7 +732,7 @@ BASH
 );?></code></pre>
 
 
-<h3>Terminer un processus</h3>
+<h3 id="kill">Terminer un processus</h3>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
 pgrep my_processus      # retourne le PID depuis le nom de processus
@@ -746,6 +746,13 @@ pkill -x my_processus   # force le match exact
 # possible de passer -9 à pkill aussi
 BASH
 );?></code></pre>
+
+
+<h3 id="background">Processus en arrière plan</h3>
+
+<p>Lors de l'exécution d'un programme long, on peut utiliser <kbd>Ctrl</kbd> + <kbd>Z</kbd> pour le passer en arrière plan.</p>
+
+<p>Pour revenir dans le programme, utiliser la commande <code>fg</code></p>
 
 
 
