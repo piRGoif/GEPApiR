@@ -9,9 +9,10 @@ class GepapirChangelog {
     public static function getChangelogEntries()
     {
         return [
-            new ChangelogEntry('2026-10-18', '9.3.1', [
+            new ChangelogEntry('2026-12-02', '9.3.1', [
                 'ToC : titres principaux en gras pour une meilleure lisibilité',
                 'Corrections de prb de validation HTML',
+                'Linux VI : déplacement du contenu auparavant dans la page commandes',
                 'Linux commandes : déplacement dans processus',
                 'Linux commandes : ajout exécution en parallèle de commandes',
                 'Linux commandes : redirections compléments',

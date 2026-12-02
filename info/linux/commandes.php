@@ -105,7 +105,14 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
     Ou cet article sur le site de Stéphane Robert : <a href="https://blog.stephane-robert.info/docs/outils/fichiers/bat/">bat, un cat survitaminé</a>
 </p>
 
-<h4 id="logs">Exploitation de logs</h4>
+<h4 id="edition">Edition de fichiers</h4>
+
+<p class="callout" data-variant="info">
+    Voir <a href="vi.php">la page dédiée sur ce site</a> !
+</p>
+
+
+<h4 id="logs">Exploitation de logs : <code>tail</code>, <code>head</code></h4>
 
 <p>Les commandes <code>head</code> et <code>tail</code> pour voir contenu en début ou fin de fichier. Par défaut, les 2 commandes affichent 10 lignes, pour changer ce nombre utiliser <code>-n &lt;nb_lignes></code> ou simplement <code>- &lt;nb_lignes></code> (ancienne syntaxe).<br>
 Le paramètre <code>f</code> permet de rafraichir en continu, pratique pour suivre un log par exemple !</p>
@@ -725,99 +732,6 @@ BASH
 <p class="callout" data-variant="tip">
     L'utilitaire <a href="https://github.com/sharkdp/hyperfine">hyperfine</a> permet de lancer plusieurs fois une commande et d'obtenir des statistiques sur les temps d'exécution.
 </p>
-
-
-
-<?= writeHR() ?>
-
-
-
-<h2 id="vi">VI</h2>
-
-<h3>VI, VIM, NeoVim ?</h3>
-
-<p>Formé à VI pendant les études, je l'ai utilisé pendant des années (décennies ?). Mais en fait, j'ai fini par me poser la question d'utiliser d'autres éditeurs dont j'entendais les noms de plus en plus.</p>
-
-<p>Pour faire simple : </p>
-
-<dl>
-    <dt><a href="https://fr.wikipedia.org/wiki/Vi">VI</a></dt>
-    <dd>L'ancètre, apparu en 1976 (!!)</dd>
-    <dt><a href="https://fr.wikipedia.org/wiki/Vim">VIM</a></dt>
-    <dd>Clone apparu en 1991. Apporte principalement la coloration syntaxique et l'indentation automatique !<br>
-    Pour plus de détails sur les différences, voir <a href="https://doc.fedora-fr.org/wiki/Diff%C3%A9rences_entre_vi_et_vim">Différences entre vi et vim — Documentation Fedora-Fr</a></dd>
-    <dt><a href="https://fr.wikipedia.org/wiki/Neovim">NeoVim</a></dt>
-    <dd>Tout récent (le site officiel a un tld en .io même ! :o) ), ce clone est apparu en 2014.<br>
-    La documentation du logiciel détaille les différences avec VIM : <a href="https://neovim.io/doc/user/vim_diff.html">Vim_diff - Neovim docs</a></dd>
-</dl>
-
-<p class="callout" data-variant="note">
-    Sur mon poste de travail j'utilise majoritairement des éditeurs ou IDE graphiques, et sur tous les serveurs que j'utilise VIM est présent à contrario de NeoVIM : c'est donc lui que j'utilise maintenant !
-</p>
-
-<p class="callout" data-variant="info">
-    Une bonne référence sur VIM est présente sur le site de Stéphane Robert : <a href="https://blog.stephane-robert.info/docs/admin-serveurs/linux/exploiter/editeurs/vim/">Vim pour l'administration (certif)</a>
-</p>
-
-<h3 id="vi-commands">Commandes</h3>
-
-<ul>
-    <li><strong>Navigation</strong>
-        <ul>
-            <li><kbd>g</kbd><kbd>g</kbd> goto beginning of file</li>
-            <li><kbd>G</kbd> goto end of file</li>
-            <li><kbd>:</kbd><kbd>1</kbd><kbd>2</kbd> goto line 12</li>
-        </ul>
-    </li>
-    <li><strong>Recherche</strong>
-        <ul>
-            <li><kbd>/</kbd> search forward</li>
-            <li><kbd>?</kbd> search backward</li>
-            <li><kbd>n</kbd> search next</li>
-            <li><kbd>N</kbd> search previous</li>
-        </ul>
-    </li>
-    <li><strong>Copier / coller</strong>
-        <ul>
-            <li><kbd>y</kbd><kbd>y</kbd> ou <kbd>Y</kbd> yank line (copy)</li>
-            <li><kbd>3</kbd><kbd>y</kbd><kbd>y</kbd> copies de 3 lignes (courante + les 2 suivantes)</li>
-            <li><kbd>d</kbd><kbd>d</kbd> couper la ligne courante (idem que la copie, ajouter un chiffre pour indiquer un nombre de lignes)</li>
-            <li><kbd>p</kbd> paste after</li>
-            <li><kbd>P</kbd> paste before</li>
-            <li><kbd>Y</kbd><kbd>P</kbd> / <kbd>Y</kbd><kbd>p</kbd> / <kbd>y</kbd><kbd>y</kbd><kbd>p</kbd> copy and paste line</li>
-            <li><kbd>Maj</kbd> + Clic : sélectionner à la souris</li>
-            <li><kbd>Ctrl</kbd> + <kbd>Maj</kbd> + Clic : sélection rectangulaire </li>
-            <li>Autoriser le copier/coller et la sélection à la souris, en mode commande : <code>:set mouse=r</code></li>
-        </ul>
-    </li>
-    <li><strong>Divers</strong>
-        <ul>
-            <li><kbd>d</kbd><kbd>d</kbd> remove line</li>
-            <li><kbd>:</kbd><kbd>e</kbd> reload file</li>
-            <li>Afficher les n° de ligne, en mode commande : <code>:set number</code>, et désactiver avec <code>:set nonumber</code></li>
-        </ul>
-    </li>
-</ul>
-
-<div class="callout" data-variant="note">
-    Il existe même des easters eggs dans VIM :
-    <ul>
-        <li><code>:help 42</code></li>
-        <li><code>:Ni!</code></li>
-        <li><code>:help bar</code></li>
-    </ul>
-    Découvert grace à ce chouette billet du blog de Korben : <a href="https://lesjoiesducode.fr/easter-eggs-programmation-histoire">Les meilleurs easter eggs cachés dans vos langages et outils de développeurs</a>
-</div>
-
-
-
-<h3 id="vimdiff">Comparer 2 fichiers avec <code>vimdiff</code></h3>
-
-<p>Très pratique en particulier sur un serveur ! L'usage est ultra simple :</p>
-
-<pre><code class="bash">vimdiff fichier1.txt fichier2.txt</code></pre>
-
-<p>Avec <code>fichier1</code> affiché à gauche et <code>fichier2</code> à droite. Les commandes VIM classiques sont alors utilisables.</p>
 
 
 

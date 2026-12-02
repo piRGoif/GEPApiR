@@ -66,6 +66,7 @@ require_once($RelBasePath . 'communs/dates.inc.php');
 
 <ul>
 	<li><a href="linux/commandes.php">Pense-bête ligne de commande Linux</a> - un petit guide de survie en somme O:)</li>
+	<li><a href="linux/vi.php">Pense-bête VI</a>, cet éditeur <q>dont on sait qu'il peut faire ce truc mais on ne se souvient plus comment</q></li>
 	<li>Utilisateur de Linux sur serveur depuis longtemps (avant le début de ma carrière professionnelle, c'est dire si ça remonte !), c'est cependant tout récemment que j'utilise Linux sur mon poste de travail professionnel (avril 2024).<br>
 	Voici ce que j'ai adopté sur mon poste de travail :
 		<ul>
