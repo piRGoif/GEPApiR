@@ -172,11 +172,10 @@ BASH
 <h4 id="comptage">Comptage</h4>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
-<commande> | wc -l
+<commande> | wc -l # l = nombre de lignes
 BASH
 );?></code></pre>
 
-<p>Paramètre <code>l</code> pour le nombre de lignes.</p>
 
 <h4>Analyse arborescence</h4>
 
@@ -283,21 +282,21 @@ BASH
 
 <p>Et d'autres commandes utiles :</p>
 
-<pre><code class="bash">history # historique des commandes
-cd - # bascule sur le répertoire précédent
-cd $OLDPWD # idem mais avec var d'env
-</code></pre>
+<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+history     # historique des commandes
+cd -        # bascule sur le répertoire précédent
+cd $OLDPWD  # idem mais avec var d'env
+BASH
+);?></code></pre>
 
 <p class="callout" data-variant="tip">
-    Les variables d'environnement <code>PWD</code> et <code>OLDPWD</code> sont automatiquement remplies par le shell.
-</p>
-
-<p class="callout" data-variant="info">
+    Les variables d'environnement <code>PWD</code> et <code>OLDPWD</code> sont automatiquement remplies par le shell.<br>
     Une page sur le sujet : <a href="https://techpiezo.com/linux/pwd-vs-oldpwd-bash-environment-variables/">PWD vs OLDPWD – Bash environment variables – techPiezo</a>
 </p>
 
 <p class="callout" data-variant="tip">
-    Avec le shell Fish, la commande <code>cdh</code> permet de parcourir l'historique des répertoires visités, cf <a href="shell.php#fishshell_cmd_cdh">le chapitre dédié dans la page personnalisation du shell</a>
+    Avec le shell Fish, la commande <code>cdh</code> permet de parcourir l'historique des répertoires visités<br>
+    Cf <a href="shell.php#fishshell_cmd_cdh">le chapitre dédié dans la page personnalisation du shell</a>
 </p>
 
 
@@ -307,6 +306,60 @@ cd $OLDPWD # idem mais avec var d'env
 
 
 <h2>Recherche fichiers</h2>
+
+
+<h3 id="grep">Grep : trouver avec le contenu des fichiers</h3>
+
+<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+grep "<chaine>" <sources_sep_space>
+grep -l "<chaine>" <file>
+grep -rnC 3 "<chaine>" <dir>
+# l = liste fichiers (sans ce paramètre on aura le nom de fichier et la ligne avec chaque match)
+# r = recursive
+# n = affiche le no de ligne
+# i = not case sensitive
+# C n = affiche n lignes avant et après l'occurrence
+# c = compte le nb de lignes contenant au moins 1 match
+
+grep -e "pattern1" -e "pattern2" <file>
+grep -E "pattern1|pattern2" <file>
+grep -E '1\.1\.1\.1|MxToolbox' <file>
+# e = peut être utilisé plusieurs fois pour chercher plusieurs pattern. Le pattern peut commencer par un tiret. Le pattern sera au format Basic RegExp
+# E = extended regexp
+
+grep -v "<chaine>" <file>        # inverse le résultat, affiche les lignes ne contenant pas la chaine
+
+grep -lirZ "<chaine>" <source> | xargs -0 -r mv --backup=numbered -t <dest>
+# Déplace les fichiers trouvés
+# Pour gérer les noms de fichiers avec espaces :
+#    Z côté producteur (grep)
+#    0 côté consommateur (xargs)
+# Pour gérer les cas sans résultats : -r côté xargs, ainsi la commande ne sera pas lancée
+# Pour gérer les fichiers de même noms : --backup=numbered => le fichier déjà présent sera renommé avec un incrément
+BASH
+);?></code></pre>
+
+<div class="callout" data-variant="info">
+    Références sur les regexp sur le site regular-expressions.info :
+    <ul>
+        <li><a href="https://www.regular-expressions.info/posix.html#bre">POSIX Basic Regular Expressions</a></li>
+        <li><a href="https://www.regular-expressions.info/posix.html#ere">POSIX Extended Regular Expressions</a></li>
+    </ul>
+</div>
+
+<div class="callout" data-variant="info">
+    Références sur l'outil :
+    <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Man_page">Manpage</a> chez Debian : <a href="https://manpages.debian.org/trixie/grep/grep.1.en.html">grep(1) — grep — Debian trixie — Debian Manpages</a>
+        <li>Le toujours excellent Stéphane Robert a une page parfaite sur l'outil : <a href="https://blog.stephane-robert.info/docs/admin-serveurs/linux/grep/">Maîtriser Grep : Recherche Linux efficace</a>
+    </ul>  
+</div>
+
+<p class="callout" data-variant="tip">
+    <code>zgrep</code> : recherche dans les fichiers normaux mais aussi les archives gzip !<br>
+    Les paramètres sont les mêmes.
+</p>
+
 
 <h3 id="find">Find : trouver à partir de métadonnées</h3>
 
@@ -319,7 +372,7 @@ cd $OLDPWD # idem mais avec var d'env
 <li><code>amin</code> : access en minutes</li>
 </ul>
 
-<p>Valeur avec + pour &gt;, - pour &lt;, et rien pour valeur exacte.</p>
+<p>Valeur avec <code>+</code> pour &gt;, <code>-</code> pour &lt;, et rien pour valeur exacte.</p>
 
 <p>Autres options :</p>
 <ul>
@@ -330,56 +383,27 @@ cd $OLDPWD # idem mais avec var d'env
 </ul>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
-find /my_directory -mtime
-find /my_directory -name <name>
+find /my_directory -mtime -7  # modifiés il y a moins de 7 jours
+find /my_directory -mtime +7  # modifiés il y a plus de 7 jours
+find /my_directory -mtime 7   # modifiés il y a 7 jours
+
+find /my_directory -name "<name>"
+
+# Fichiers modifiés il y a plus de 183 jours
+# le -exec pour déplacer chaque fichier trouvé dans un répertoire _archive
+find . -maxdepth 1 -type f -mtime +183 -exec mv {} _archive/ \;
+# Fin du exec par + au lieu de \; => on optimise le nombre de processus lancés, mais la commande doit se terminer par {}
+find . -maxdepth 1 -type f -mtime +183 -exec mv -t _archive/ {} +
 
 # Fichiers modifiés pendant les dernières 180min
 # le -exec pour afficher les noms de fichiers contenant la chaine <string>
 find /my_directory -mmin -180 -type f -exec grep -l '<string>' {} +
-
-# Fichiers modifiés il y a au moins 183 jours ou plus
-# le -exec pour déplacer chaque fichier trouvé dans un répertoire _archive
-find . -maxdepth 1 -type f -mtime +183 -exec mv {} _archive/ \;
 BASH
 );?></code></pre>
 
 <p class="callout" data-variant="info">
     Pour aller plus loin, le toujours excellent Stéphane Robert a une page parfaite sur l'outil : <a href="https://blog.stephane-robert.info/docs/admin-serveurs/linux/find/">Maîtriser Find : Recherche Linux efficace</a>
 </p>
-
-<h3 id="grep">Grep : trouver avec le contenu des fichiers</h3>
-
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
-grep "<chaine>" <sources_sep_space>
-grep -l <chaine> <file>
-grep -rn <file> -e "<pattern>"
-# l = liste fichiers (sans ce paramètre on aura le nom de fichier et la ligne avec chaque match)
-# r = recursive
-# i = not case sensitive
-# n = affiche le no de ligne
-# C n = affiche n lignes avant et après l'occurrence
-# c = compte le nb d'occurrences, liste chaque fichier
-
-grep -v "<chaine>" <file>     # inverse le résultat, affiche les lignes ne contenant pas la chaine
-grep -vE '1.1.1.1|MxToolbox'  # extended regexp, permet le "|"
-
-# Déplacer les fichiers trouvés :
-grep -lir <chaine>" <source> | xargs mv -t <dest>
-BASH
-);?></code></pre>
-
-<p class="callout" data-variant="tip">
-    <code>zgrep</code> : recherche dans les fichiers normaux mais aussi les archives gzip !<br>
-    Les paramètres sont les mêmes.
-</p>
-
-<div class="callout" data-variant="info">
-    Références sur l'outil :
-    <ul>
-        <li><a href="https://en.wikipedia.org/wiki/Man_page">Manpage</a> chez Debian : <a href="https://manpages.debian.org/trixie/grep/grep.1.en.html">grep(1) — grep — Debian trixie — Debian Manpages</a>
-        <li>Le toujours excellent Stéphane Robert a une page parfaite sur l'outil : <a href="https://blog.stephane-robert.info/docs/admin-serveurs/linux/grep/">Maîtriser Grep : Recherche Linux efficace</a>
-    </ul>  
-</div>
 
 
 
@@ -480,14 +504,17 @@ BASH
 <p class="callout" data-variant="warning">Par défaut la commande gzip va supprimer le fichier source en fin de traitement</p>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
-gzip fichier_source.log
+gzip fichier_source.log # supprime fichier_source.log et génère fichier_source.log.gz
 gzip -9 <fichier>
 # 1..9 : niveau de compression, 9 pour le max, défaut 6
-# r = recursive
 # v = verbose
 # k = conserve le fichier source
 
+gzip -r <dossier>   # compresse CHAQUE fichier de l'arborescence individuellement
+
 cat data3673693003010299638.data.xml | gzip -9 > /tmp/grosxml.gz
+gzip -9 < data3673693003010299638.data.xml > /tmp/grosxml.gz      # équivalent du précédent, sans cat. Attention ne conserve pas date/heure de la source !
+gzip -9c data3673693003010299638.data.xml > /tmp/grosxml.gz       # équivalent mais avec paramètre c (envoi sur STDOUT), et on conserve date/heure source
 mysqldump database_name | gzip -c > database_name.sql.gz
 BASH
 );?></code></pre>
@@ -505,19 +532,27 @@ BASH
 
 <h4 id="archives_decompression">Décompression</h4>
 
+<p>Pour un fichier zip :</p>
+
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
 unzip file.zip -d my_directory
+BASH
+);?></code></pre>
 
+<p>Pour des <code>.gz</code> :</p>
+
+<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
 gzip -d file.gz
 # d = extrait (identique à gunzip)
 gunzip file.gz
+gunzip -N <fichier>  # restaure la date/heure et nom stockés dans le .gz
 gunzip *.gz
 # k = conserver archive
-# r = recursive
-# l = liste les fichiers
-# lv = list verbose
+# l = liste les données sur l'archive (tailles compressé/décompressé, taux compression, ...)
+# lv = list verbose, des informations en plus
+gunzip -r <dossier>   # décompresse récursivement tous les .gz contenus dans le dossier
 
-find . -name "*.gz" -exec gunzip {} \;
+find . -name "*.gz" -exec gunzip {} +
 BASH
 );?></code></pre>
 
@@ -541,6 +576,11 @@ BASH
 
 <h4 id="scp">SCP</h4>
 
+<p class="callout" data-variant="tip">
+    Avant de se lancer dans la CLI, si la machine accepte le protocole on peut aussi tout simplement se connecter avec son gestionnaire de fichier préféré en utilisant une URL <a href="https://en.wikipedia.org/wiki/Files_transferred_over_shell_protocol">fish://</a>.<br>
+    Cf <a href="gnome.php#dolphin">chapitre consacré à Dolphin dans la page Gnome</a>.
+</p>
+
 <p>L'utilitaire SCP permet de transférer des fichiers à une machine sur laquelle on a un accès SSH.</p>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
@@ -559,11 +599,6 @@ BASH
 
 <p class="callout" data-variant="tip">
     Si ses configurations de connexion SSH sont sauvegardées dans <code>~/.ssh/config</code>, on peut se connecter avec le nom de la configuration plutôt que l'url complète : <code>scp /file/to/send my_config:/where/to/put/remotely</code>
-</p>
-
-<p class="callout" data-variant="tip">
-    On peut aussi se connecter avec son gestionnaire de fichier avec une URL <a href="https://en.wikipedia.org/wiki/Files_transferred_over_shell_protocol">fish://</a> si la machine accepte ce protocole.<br>
-    Cf <a href="gnome.php#dolphin">chapitre consacré à Dolphin dans la page Gnome</a>.
 </p>
 
 <p class="callout" data-variant="info">
@@ -704,25 +739,25 @@ docker exec -ti <nom_container> bash
 # t = allocate tty
 # i = interactive
 
-docker compose build # construit uniquement les images
-docker compose pull # maj des images
+docker compose build  # construit uniquement les images
+docker compose pull   # maj des images
 
-docker compose up # build + run images
-docker compose up -d # d = detached
-docker compose start # démarrage des containers existants uniquement
+docker compose up     # build + run images
+docker compose up -d  # d = detached
+docker compose start  # démarrage des containers existants uniquement
 
-docker compose ps # état des services
+docker compose ps     # état des services
 
-docker compose stop # arrêt SANS suppr containers
-docker compose down # arrêt AVEC suppr containers
-docker compose rm # suppr container arrêtés
+docker compose stop   # arrêt SANS suppr containers
+docker compose down   # arrêt AVEC suppr containers
+docker compose rm     # suppr container arrêtés
 BASH
 );?></code></pre>
 
 <p class="callout" data-variant="warning">
     Bien faire attention entre les 2 commandes d'arrêt !<br> 
-    <strong>stop</strong> = simple arrêt de service<br>
-    <strong>down</strong> = détruit tout (containers, réseaux, volumes associés) !
+    <strong>stop</strong> = ⏸️ simple arrêt de service<br>
+    <strong>down</strong> = 💥 détruit tout (containers, réseaux, volumes associés) !
 </p>
 
 <h3 id="perf">Performances</h3>

@@ -13,6 +13,7 @@ class GepapirChangelog {
                 'ToC : titres principaux en gras pour une meilleure lisibilité',
                 'Corrections de prb de validation HTML',
                 'Linux VI : déplacement du contenu auparavant dans la page commandes',
+                'Linux commandes : revue de la page, compléments et corrections',
                 'Linux commandes : déplacement dans processus',
                 'Linux commandes : ajout exécution en parallèle de commandes',
                 'Linux commandes : redirections compléments',
