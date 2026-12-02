@@ -213,7 +213,6 @@ BASH
 <h4>Déplacement répertoires / fichiers</h4>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
-mv /my_directory target_directory 
 mv file1 file2 file3 file4 target_directory 
 mv *.jpg *.png target_directory 
 
@@ -225,8 +224,9 @@ mv -v *.log archive/  # affiche chaque fichier déplacé
 mv -u file target_directory # ne déplace que si le fichier source est plus récent que la cible
 mv -n file target_directory # n'écrase pas
 
-mv -T dir1 dir2 # renomme dir1 en dir2, échoue si dir2 existe (sans le -T on aurait déplacé dir1 dans dir2)
-mv -t target_directory file1 file2 # utile pour passer à xargs ou find par exemple !
+mv dir1 dir2                        # si dir2 existe, on pbtiendra dir2/dir1, sinon dir1 est renommé en dir2
+mv -T dir1 dir2                     # renomme dir1 en dir2, échoue si dir2 existe
+mv -t target_directory file1 file2  # inverse les paramètres source et destination, utile pour passer à xargs ou find par exemple !
 BASH
 );?></code></pre>
 
