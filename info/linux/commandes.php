@@ -779,7 +779,7 @@ BASH
 <p class="callout" data-variant="warning">
     Bien faire attention entre les 2 commandes d'arrêt !<br> 
     <strong>stop</strong> = ⏸️ simple arrêt de service<br>
-    <strong>down</strong> = 💥 détruit tout (containers, réseaux, volumes associés) !
+    <strong>down</strong> = 💥 détruit tout (containers, logs, réseaux, volumes associés) !
 </p>
 
 <h3 id="perf">Performances</h3>
