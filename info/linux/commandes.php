@@ -366,20 +366,22 @@ BASH
 <p>Les options :</p>
 
 <ul>
-<li><code>mtime</code> : modification en jour</li>
-<li><code>atime</code> : access en jour</li>
-<li><code>mmin</code> : modification en minutes</li>
-<li><code>amin</code> : access en minutes</li>
+    <li><code>mtime</code> : modification en jour</li>
+    <li><code>atime</code> : access en jour</li>
+    <li><code>mmin</code> : modification en minutes</li>
+    <li><code>amin</code> : access en minutes</li>
 </ul>
 
 <p>Valeur avec <code>+</code> pour &gt;, <code>-</code> pour &lt;, et rien pour valeur exacte.</p>
 
 <p>Autres options :</p>
 <ul>
-<li><code>maxdepth</code> : attention doit être précisé avant type !</li>
-<li><code>type</code> : f pour fichier</li>
-<li><code>name</code></li>
-<li><code>ls</code> : donne le même résultat que la commande ls (donc info de taille, date, droits, etc)</li>
+    <li><code>maxdepth</code> : attention doit être précisé avant les paramètres de test (type, name, ...)</li>
+    <li><code>type</code> : f pour fichier</li>
+    <li><code>name</code></li>
+    <li><code>iname</code> : idem que name mais case insensitive</li>
+    <li><code>ls</code> : donne le même résultat que la commande ls (donc info de taille, date, droits, etc)</li>
+    <li><code>exec</code> : lance une commande pour chaque fichier trouvé
 </ul>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
@@ -388,6 +390,7 @@ find /my_directory -mtime +7  # modifiés il y a plus de 7 jours
 find /my_directory -mtime 7   # modifiés il y a 7 jours
 
 find /my_directory -name "<name>"
+# bien utiliser des quotes surtout si on veut utiliser des joker : sans quote un * sera expand par le shell avant d'être envoyé à find
 
 # Fichiers modifiés il y a plus de 183 jours
 # le -exec pour déplacer chaque fichier trouvé dans un répertoire _archive
