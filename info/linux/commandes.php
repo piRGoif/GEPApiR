@@ -1,6 +1,6 @@
 <?php ob_start('ob_gzhandler');
 $date_creation = "26/10/2025";
-$date_maj = "01/12/2026";
+$date_maj = "02/12/2026";
 
 // NAVIGATION
 $RelBasePath = "../../";
@@ -652,6 +652,28 @@ BASH
 <p class="callout" data-variant="tip">
     A voir aussi les commandes de nettoyage 🧹 dans le chapitre "<a href="#menage_suppr">Ménage disque</a>" ci-dessus.
 </p>
+
+
+<h3 id="ports">Ports ouverts</h3>
+
+<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+netstat -tulpn             
+# t = TCP
+# u = UDP
+# l = en écoute (listen)
+# p = processus (sudo pour tout voir)
+# n = numérique (pas de résolution de noms/ports)
+# Attention : netstat est un outil ancien, plutôt utiliser ss ci-dessous (mêmes paramètres)
+
+sudo ss -tulpn
+sudo ss -tulpn 'sport = :8461'  # qui écoute sur le port 8461 (plus précis que " | grep 8461")
+
+# Sortie : Local Address:Port   Peer Address:Port
+#   127.0.0.1:8461   0.0.0.0:*
+# local = adresse et port en écoute
+# peer  = si 0.0.0.0:* alors on accepte n'importe quel client
+BASH
+);?></code></pre>
 
 
 
