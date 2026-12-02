@@ -1,6 +1,6 @@
 <?php ob_start('ob_gzhandler');
 $date_creation = "26/10/2025";
-$date_maj = "02/12/2026";
+$date_maj = "03/12/2026";
 
 // NAVIGATION
 $RelBasePath = "../../";
@@ -44,9 +44,9 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
     les commandes utiles. J'ai fini par décider de le partager sur mon site, si jamais ça peut être utile à d'autres ! 
 </p>
 <p>
-    Cette liste est très adaptée à mes usages, et sans doute pas aux votres... Peut être vous servira-t-il de base ! <br>
-    Souvent, ce genre de besoin est remplit par des "cheat sheets"... mais je n'en ai jamais trouvé de 
-    suffisemment adaptée à mes besoins...
+    Cette liste est très adaptée à mes usages, et sans doute pas aux vôtres... Peut-être vous servira-t-elle de base ! <br>
+    Souvent, ce genre de besoin est rempli par des "cheat sheets"... mais je n'en ai jamais trouvé de 
+    suffisamment adaptée à mes besoins...
 </p>
 <p class="callout" data-variant="tip">
     Le site de référence des cheat sheets en regroupe plusieurs pour la <abbr title="Command Line Interface">CLI</abbr> Linux : <a href="https://cheatography.com/tag/commandline/">20 Commandline Cheat Sheets - Cheatography.com: Cheat Sheets For Every Occasion</a>.
@@ -83,7 +83,7 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
         <tr>
             <th>more</th>
             <td>2 sens : <kbd>entrée</kbd> pour ligne suivante, <kbd>espace</kbd> pour page suivante, <kbd>b</kbd> pour page précédente</td>
-            <td>❌</td>
+            <td>idem VI</td>
         </tr>
         <tr>
             <th>less</th>
@@ -94,7 +94,7 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 </table>
 
 <p class="callout" data-variant="note">
-    A noter que <code>less</code> est utilisé pour toutes les pages <code>man</code> !
+    À noter que <code>less</code> est utilisé pour toutes les pages <code>man</code> !
 </p>
 
 <p class="callout" data-variant="info">Article intéressant au sujet de ces 3 commandes : <a href="https://www.baeldung.com/linux/files-cat-more-less">Viewing Files in Linux Using cat, more, and less | Baeldung on Linux</a></p>
@@ -105,7 +105,7 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
     Ou cet article sur le site de Stéphane Robert : <a href="https://blog.stephane-robert.info/docs/outils/fichiers/bat/">bat, un cat survitaminé</a>
 </p>
 
-<h4 id="edition">Edition de fichiers</h4>
+<h4 id="edition">Édition de fichiers</h4>
 
 <p class="callout" data-variant="info">
     Voir <a href="vi.php">la page dédiée sur ce site</a> !
@@ -114,7 +114,7 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 
 <h4 id="logs">Exploitation de logs : <code>tail</code>, <code>head</code></h4>
 
-<p>Les commandes <code>head</code> et <code>tail</code> pour voir contenu en début ou fin de fichier. Par défaut, les 2 commandes affichent 10 lignes, pour changer ce nombre utiliser <code>-n &lt;nb_lignes></code> ou simplement <code>- &lt;nb_lignes></code> (ancienne syntaxe).<br>
+<p>Les commandes <code>head</code> et <code>tail</code> pour voir contenu en début ou fin de fichier. Par défaut, les 2 commandes affichent 10 lignes, pour changer ce nombre utiliser <code>-n &lt;nb_lignes></code> ou simplement <code>-&lt;nb_lignes></code> (ancienne syntaxe).<br>
 Le paramètre <code>f</code> permet de rafraichir en continu, pratique pour suivre un log par exemple !</p>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
@@ -129,7 +129,8 @@ watch <commande> # rafraichit l'affichage de la commande toutes les 2 secondes
 # -d pour surligner les différences entre chaque rafraichissement
 # -n <secondes> indique une période de rafraichissement personnalisée (le défaut est de 2s)
    
-tail -f <fichier> | grep "chaine" | tee -a output.log # la sortie est affichée dans stdout et également envoyée dans output.log en append (paramètre a)
+tail -f <fichier> | grep --line-buffered "chaine" | tee -a output.log # la sortie est affichée dans stdout et également envoyée dans output.log en append (paramètre a)
+# --line-buffered : permet de ne pas attendre la fin du buffer pour afficher les résultats (sinon on aura un décalage qui peut être important : buffer de 4Ko)
 
 <commande> 2>&1 # renvoie stderr et stdout
 BASH
@@ -148,7 +149,7 @@ BASH
 );?></code></pre>
 
 <p class="callout" data-variant="info">
-    Un billet sur le blog de Korben listant ces redirection avec pas mal de détails : <a href="https://korben.info/redirections-bash-qui-sauvent-ta-vie.html">Shells Unix - 5 redirections que vous copiez sans comprendre - Korben</a>
+    Un billet sur le blog de Korben listant ces redirections avec pas mal de détails : <a href="https://korben.info/redirections-bash-qui-sauvent-ta-vie.html">Shells Unix - 5 redirections que vous copiez sans comprendre - Korben</a>
 </p>
 
 
@@ -164,7 +165,7 @@ ls -lh
 # h = human readable : tailles en Ko, Mo, Go
 
 ls -d my_dirs_*
-# d = affiche uniquement les répertoires (et pas leur contenu)
+# d = affiche les répertoires eux-mêmes plutôt que leur contenu
 BASH
 );?></code></pre>
 
@@ -194,7 +195,8 @@ tree -adugph ~/Documents/logs | less
 # s = affiche la taille en octets
 # h = affiche la taille "human readable"
 # --du = taille cumulée
-# c = trie par date dernière modif
+# c = trie par date de dernier changement de statut
+# t = trie par date de dernière modification
 # r = ordre inverse
 BASH
 );?></code></pre>
@@ -204,8 +206,8 @@ BASH
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
 cp -r /my_directory <target>
 
-cp -ar source/. destination
-# a = preserve file attrib + symlinks
+cp -a source/. destination
+# a = preserve file attrib + symlinks, inclut -r
 # . = copie aussi fichiers / dossiers cachés
 BASH
 );?>
@@ -230,8 +232,8 @@ mv -v *.log archive/  # affiche chaque fichier déplacé
 mv -u file target_directory # ne déplace que si le fichier source est plus récent que la cible
 mv -n file target_directory # n'écrase pas
 
-mv dir1 dir2                        # si dir2 existe, on pbtiendra dir2/dir1, sinon dir1 est renommé en dir2
-mv -T dir1 dir2                     # renomme dir1 en dir2, échoue si dir2 existe
+mv dir1 dir2                        # si dir2 existe, on obtiendra dir2/dir1, sinon dir1 est renommé en dir2
+mv -T dir1 dir2                     # renomme dir1 en dir2, échoue si dir2 est un répertoire non vide ou un fichier
 mv -t target_directory file1 file2  # inverse les paramètres source et destination, utile pour passer à xargs ou find par exemple !
 BASH
 );?></code></pre>
@@ -259,19 +261,21 @@ BASH
 <h3 id="permissions">Permissions</h3>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
-chmod +wx <fichier> # ajout à tous drois d'écriture et exécution
+chmod +wx <fichier> # ajout à tous droits d'écriture et exécution
 # options possibles :
 # u = user (propriétaire)
 # g = group
 # o = others
+# a = tout le monde
 # + / - / = (égal : écrase)
 # r / w / x
 chmod g+x <fichier> # droit d'exécution au groupe
 
-chown -R www-data . # pour le dossier courant et récursivement change le groupe
-chown -R www-data:www-data . # pour le dossier courant et récursivement change groupe et propriétaire
+chown -R www-data .           # pour le dossier courant et récursivement change le propriétaire
+chown -R :www-data .          # pour le dossier courant et récursivement change le groupe
+chown -R www-data:www-data .  # pour le dossier courant et récursivement change groupe et propriétaire
 
-usermod -a -G www-data pierre # ajoute le groupe www-data à l'utilisateur pierre
+sudo usermod -a -G www-data pierre # ajoute le groupe www-data à l'utilisateur pierre, prend effet à la prochaine ouverture de session
 BASH
 );?></code></pre>
 
@@ -357,7 +361,7 @@ BASH
 
 <p class="callout" data-variant="tip">
     <code>zgrep</code> : recherche dans les fichiers normaux mais aussi les archives gzip !<br>
-    Les paramètres sont les mêmes.
+    Les paramètres sont les mêmes. (sauf <code>-r</code> qui n'est pas supporté)
 </p>
 
 
@@ -439,7 +443,7 @@ df -h /my_directory
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
 du -sch *
 du -sch dir1/ dir2/ dir3/
-du -sch * --exclude=/my_directory
+du -sch * --exclude=my_directory
 BASH
 );?></code></pre>
 
@@ -468,12 +472,12 @@ BASH
 du -sh /var/log
 
 # 2️⃣ Docker
-docker system df # regarder en particulier build cache
-docker system prune # ⚠️attention va supprimer aussi les container arrêtés !
-docker builder prune --all # juste le build cache
-docker volume prune
+docker system df             # regarder en particulier build cache
+docker system prune          # ⚠️ attention va supprimer aussi les containers arrêtés !
+docker builder prune --all   # juste le build cache
+docker volume prune          # ⚠️ les volumes contiennent les données persistantes des containers
 
-docker images -a # ou docker image list, paramètre -a = ajoute les intermédiaires et dandling (pas taggée et pas utilisée par un container)
+docker images -a             # ou docker image list, paramètre -a = ajoute les intermédiaires et dangling (pas taggée et pas utilisée par un container)
 docker image prune -a
 
 docker rmi <id_ou_tag>
@@ -481,12 +485,13 @@ docker rmi <id_ou_tag>
 # 3️⃣ apt (cf chapitre APT plus bas)
 sudo apt autoremove --purge  # supprime les dépendances plus nécessaires
 sudo apt autopurge           # identique au précédent
-sudo apt autoclean           # supprime le cache de téléchargement dans /var/cache/apt/archives/
+sudo apt autoclean           # supprime du cache /var/cache/apt/archives/ les .deb obsolètes
+sudo apt clean               # supprime le contenu du cache
 # on peut avoir par exemple sa partition /boot qui déborde suite à une maj de noyau
 
 # 4️⃣ autre
 rm -rf ~/.local/share/Trash/* # corbeille (Debian)
-uv cache clean && pip cache purge
+uv cache clean ; pip cache purge
 BASH
 );?></code></pre>
 
@@ -592,7 +597,7 @@ scp /file/to/send username@remote:/where/to/put/remotely
 scp -P 10022 <file> myuser@mymachine.fr:/tmp 
 # -P : n° port si différent du 22 par défaut
 # -r : récursif (permet de transférer des répertoires)
-# -c : compression
+# -C : compression
 
 # ⬇️ Sens descendant
 scp username@remote:/file/to/receive /where/to/put/locally
@@ -615,12 +620,12 @@ BASH
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
 rsync -e "ssh -p 10022" -avnz <source> <dest>
 # -e : remote shell program to use (permet de spécifier un port ssh différent)
-# a = all
+# a = archive (récursif, liens, droits, dates, propriétaires, ...)
 # v = verbose
 # n = dry run
 # z = compress
 # i = itemize-changes (liste chg sur les fichiers)
-# c = comp sur taille plutôt que date
+# c = comparaison par checksum plutôt que taille+date
 # --exclude /chemin/du/dossier/ (avec / relatif à source)
 BASH
 );?></code></pre>
@@ -648,12 +653,12 @@ apt update  # vérifie les maj disponibles sur les dépôts configurés
 apt list --upgradable
 apt upgrade # lance les maj disponibles
 
-apt install needrestart # package très pratique pour être informé de la nécessite de reboot après maj
+apt install needrestart # package très pratique pour être informé de la nécessité de reboot après maj
 BASH
 );?></code></pre>
 
 <p class="callout" data-variant="tip">
-    A voir aussi les commandes de nettoyage 🧹 dans le chapitre "<a href="#menage_suppr">Ménage disque</a>" ci-dessus.
+    À voir aussi les commandes de nettoyage 🧹 dans le chapitre "<a href="#menage_suppr">Ménage disque</a>" ci-dessus.
 </p>
 
 
@@ -689,16 +694,17 @@ BASH
 <h3>Liste</h3>
 
 <pre><code class="bash">ps aux
-ps -afu my_user
+ps -fu my_user
+ps -a
 </code></pre>
 
 <p>Les paramètres de <code>ps</code> :</p>
 
 <ul>
-    <li><code>aux</code> : tous les processus de tous les utilisateurs (attention pas de tiret !)</li>
-    <li><code>-a</code> : tous les processus (sauf certains non rattachés à un terminal)</li>
+    <li><code>aux</code> : tous les processus de tous les utilisateurs (attention pas de tiret !), attachés à un terminal ou non</li>
     <li><code>-u my_user</code> : les processus de my_user</li>
     <li><code>-f</code> : "full format listing"</li>
+    <li><code>-a</code> : tous les processus attachés à un terminal (moins complet que aux !). Attention annule le filtre sur user !</li>
 </ul>
 
 <p>La liste des process par user peut être utile pour lister les cron toujours en cours !<br>
@@ -708,23 +714,23 @@ Pour éditer la crontab :</p>
 
 <h3>Monitoring</h3>
 
-<pre><code class="bash">htop # TUI de visualisation des processus et des resources utilisées, avec tri, filtre, etc
+<pre><code class="bash">htop # TUI de visualisation des processus et des ressources utilisées, avec tri, filtre, etc
 htop -F borg # directement positionné sur un processus précis
 
-iotop # idem pour les I/O !
+sudo iotop # idem pour les I/O !
 </code></pre>
 
 
 <h3 id="cmd_chain">Enchaînement de commandes</h3>
 
-<p>Particulièrement utile dans un DockerFile ou pour une CI !</p>
+<p>Particulièrement utile dans un Dockerfile ou pour une CI !</p>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
 commande &                            # 😴 lance en arrière plan
 commande1 & commande2 & commande3     # 🔃 lancement en parallèle
 commande1 && commande2 && commande3   # 🛑 chaîne plusieurs commandes, arrêt si erreur
-commande1 || commande2 || commande 3  # 🥳 chaîne plusieurs commande, arrêt si succès
-commande1 ; commande2 ; commande3     # ⏩ chaîne quelque soit le code de retour
+commande1 || commande2 || commande3   # 🥳 chaîne plusieurs commandes, arrêt si succès
+commande1 ; commande2 ; commande3     # ⏩ chaîne quel que soit le code de retour
 
 echo $?       # code retour dernière commande (BASH)
 echo $status  # idem dans Fish
@@ -750,9 +756,14 @@ BASH
 
 <h3 id="background">Processus en arrière plan</h3>
 
-<p>Lors de l'exécution d'un programme long, on peut utiliser <kbd>Ctrl</kbd> + <kbd>Z</kbd> pour le passer en arrière plan.</p>
+<p>Lors de l'exécution d'un programme long, on peut utiliser <kbd>Ctrl</kbd> + <kbd>Z</kbd> pour le suspendre (le met en pause et retourne au shell).</p>
 
-<p>Pour revenir dans le programme, utiliser la commande <code>fg</code></p>
+<p>On pourra alors utiliser les commandes :</p>
+
+<ul>
+    <li><code>bg</code> : continuer le programme en arrière plan</li>
+    <li><code>fg</code> : revenir dans le programme</li>
+</ul>
 
 
 
@@ -771,25 +782,26 @@ docker exec -ti <nom_container> bash
 # t = allocate tty
 # i = interactive
 
-docker compose build  # construit uniquement les images
-docker compose pull   # maj des images
+docker compose build       # construit uniquement les images
+docker compose pull        # maj des images
 
-docker compose up     # build + run images
-docker compose up -d  # d = detached
-docker compose start  # démarrage des containers existants uniquement
+docker compose up          # build (si nécessaire) + run images
+docker compose up --build  # force le build
+docker compose up -d       # d = detached
+docker compose start       # démarrage des containers existants uniquement
 
-docker compose ps     # état des services
+docker compose ps          # état des services
 
-docker compose stop   # arrêt SANS suppr containers
-docker compose down   # arrêt AVEC suppr containers
-docker compose rm     # suppr container arrêtés
+docker compose stop        # arrêt SANS suppr containers
+docker compose down        # arrêt AVEC suppr containers
+docker compose rm          # suppr containers arrêtés
 BASH
 );?></code></pre>
 
 <p class="callout" data-variant="warning">
     Bien faire attention entre les 2 commandes d'arrêt !<br> 
     <strong>stop</strong> = ⏸️ simple arrêt de service<br>
-    <strong>down</strong> = 💥 détruit tout (containers, logs, réseaux, volumes associés) !
+    <strong>down</strong> = 💥 détruit tout (containers, logs, réseaux) !
 </p>
 
 <h3 id="perf">Performances</h3>
@@ -806,7 +818,7 @@ BASH
 
 
 
-<h2>Resources</h2>
+<h2>Ressources</h2>
 
 <dl>
     <dt><a href="https://manpages.debian.org/">index — Debian Manpages</a></dt>
