@@ -26,6 +26,7 @@ class GepapirChangelog {
                 'Informatique Linux shell : revue de la page, compléments et corrections',
                 'Informatique Linux Gnome : revue de la page, compléments et corrections',
                 'Informatique CSS groupe : revue de la page, compléments et corrections',
+                'Informatique "HTML 5 : &lt;br&gt; ou &lt;br/&gt; ?" : revue de la page, compléments et corrections',
             ]),
             new ChangelogEntry('2026-10-18', '9.2.1', [
                 'Informatique : "HTML 5 : &lt;br&gt; ou &lt;br/&gt; ?" petites corrections',
