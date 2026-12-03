@@ -14,7 +14,7 @@ class GepapirChangelog {
                 'Corrections de prb de validation HTML',
                 'Informatique Linux VI : déplacement du contenu auparavant dans la page commandes',
                 'Informatique Linux commandes : revue de la page, compléments et corrections',
-                'Informatique Linux commandes : déplacement dans processus',
+                'Informatique Linux commandes : déplacement enchaînement commandes dans processus',
                 'Informatique Linux commandes : ajout exécution en parallèle de commandes',
                 'Informatique Linux commandes : redirections compléments',
                 'Informatique Linux commandes : ajout d\'une section sur la commande mv',
