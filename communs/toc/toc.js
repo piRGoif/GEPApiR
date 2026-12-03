@@ -31,6 +31,7 @@ function generateTOC(toc) {
 		var tocParentNode, sectionNumber, headingId;
 		var isHeadingNode = false;
 		
+		let titleLabel = node.innerHTML;
 		if (tagName == "h4") {
 			isHeadingNode = true;
 			++i4;
@@ -57,12 +58,13 @@ function generateTOC(toc) {
 			sectionNumber = i2;
 			headingId = "section" + sectionNumber;
 			tocParentNode = tocList;
+			titleLabel = '<strong>' + titleLabel + '</strong>';
 		}
 		
 		if (isHeadingNode) {
 			var sectionHeadingId = setNodeId(node, headingId);
 			node.insertBefore(document.createTextNode(sectionNumber + ". "), node.firstChild);
-			tocParentNode.appendChild(document.createElement("li")).appendChild(createLink("#" + sectionHeadingId, node.innerHTML));
+			tocParentNode.appendChild(document.createElement("li")).appendChild(createLink("#" + sectionHeadingId, titleLabel));
 		}
 	}
 	

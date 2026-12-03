@@ -1,6 +1,6 @@
 <?php ob_start('ob_gzhandler');
 $date_creation = "05/11/2025";
-$date_maj = "17/10/2026";
+$date_maj = "03/12/2026";
 
 // NAVIGATION
 $RelBasePath = "../../";
@@ -67,7 +67,7 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 
 <h3 id="prompt_bash">🤔 Bash</h3>
 
-<p>De base avec le shell bash livré par défaut sur la plupart des systèmes, on a des possibilités limitées. On peut cependant personnaliser grace à la variable <code>PS1</code> mais la syntaxe est vraiment complexe et difficile à maintenir !</p>
+<p>De base avec le shell bash livré par défaut sur la plupart des systèmes, on a des possibilités limitées. On peut cependant personnaliser grâce à la variable <code>PS1</code> mais la syntaxe est vraiment complexe et difficile à maintenir !</p>
 
 <p>Exemple : <code>export PS1='
 \[\e[1;33m\]\t\[\e[0m\]>\w>\[\e[1;36m\]$(__git_ps1 "(%s)")\[\e[0m\]
@@ -89,7 +89,7 @@ Qui affichera : </p>
 <p>Soit :</p>
 
 <ul>
-    <li><code>\t</code> : heure courante en jaune (couleurs avec <code>\[\e[1;33m\]</code> pour le jaune et <code>\[\e[0m\]</code> pour reinit)</li>
+    <li><code>\t</code> : heure courante en jaune (couleurs avec <code>\[\e[1;33m\]</code> pour le jaune et <code>\[\e[0m\]</code> pour réinit.)</li>
     <li><code>\w</code> : répertoire courant</li>
     <li><code>$(__git_ps1 "(%s)")</code> : si dans un dépôt git affiche la branche courante de couleur cyan (exemple <a href="https://git-scm.com/book/en/v2/Appendix-A:-Git-in-Other-Environments-Git-in-Bash">dans la documentation git</a>)</li>
     <li><code>\$</code> : si user affiche "$" et si root alors "#"</li>
@@ -163,17 +163,17 @@ Les modifications apportées :
     <li><strong>Syntax highlighting</strong> : une commande qui n'existe pas est affichée en rouge, un chemin qui est correct est surligné et affiché en vert...</li>
     <li><strong>Suggestion de commandes</strong> : dès que l'on commence à taper Fish va proposer une commande correspondante depuis l'historique ! On peut tout accepter avec la flèche droite, ou alors mot à mot (alt+flèche ou alt+F).<br>
     Si l'on veut parcourir les correspondances dans l'historique, simplement utiliser les flèches haut/bas !</li>
-    <li><strong>Autocomplete</strong> : sur les commandes, sur les chemins... et aussi sur les paramètres de commande avec un petit texte de description basé sur man !! Et avec <a href="https://github.com/junegunn/fzf">fuzzy finder façon FZF</a> s'il vous plait !!</li>
+    <li><strong>Autocomplete</strong> : sur les commandes, sur les chemins... et aussi sur les paramètres de commande avec un petit texte de description basé sur man !! Et avec <a href="https://github.com/junegunn/fzf">fuzzy finder façon FZF</a> s'il vous plaît !!</li>
     <li><strong>Historique</strong> : comme dit avant, il se parcourt simplement avec les flèches haut/bas, ce qui est déjà tapé servant de filtre. Sinon, le <kbd>Ctrl</kbd>+<kbd>R</kbd> habituel obtient aussi une sublime <a href="https://fr.wikipedia.org/wiki/Environnement_en_mode_texte">TUI</a> !</li>
-    <li><strong>Abbréviations</strong> : un moyen de remplacer les alias mais en mieux, car l'abbréviation insère la commande sur espace ou entrée, et l'historique contiendra bien la vraie commande.</li>
+    <li><strong>Abréviations</strong> : un moyen de remplacer les alias mais en mieux, car l'abréviation insère la commande sur espace ou entrée, et l'historique contiendra bien la vraie commande.</li>
     <li><strong>Thèmes</strong> : le shell arrive avec plusieurs thèmes très chouettes, et les outils pour le changer facilement... dans son navigateur internet (!!)</li>
-    <li><strong>Historique des répertoires</strong> : la commande <a href="https://fishshell.com/docs/current/cmds/cdh.html">cdh</a> est très pratique pour parcourir les récents répertoires</li>
+    <li><strong>Historique des répertoires</strong> : la commande <a href="https://fishshell.com/docs/current/cmds/cdh.html">cdh</a> est très pratique pour parcourir les derniers répertoires visités</li>
 </ul>
 
 <p>Et le meilleur : je n'ai eu AUCUNE configuration à faire pour pouvoir en profiter, tout cela est disponible par défaut !</p>
 
 <p class="callout" data-variant="info">
-Le mieux pour voir un étendu de ces fonctionnalités disponibles immédiatement à la première utilisation est de lire cette page du site officiel : <a href="https://fishshell.com/docs/current/tutorial.html">Tutorial — fish-shell documentation</a>
+Le mieux pour voir l'étendue des fonctionnalités disponibles immédiatement à la première utilisation est de lire cette page du site officiel : <a href="https://fishshell.com/docs/current/tutorial.html">Tutorial — fish-shell documentation</a>
 </p>
 
 <p class="callout" data-variant="tip">
@@ -181,12 +181,12 @@ Le mieux pour voir un étendu de ces fonctionnalités disponibles immédiatement
 </p>
 
 
-<p class="callout" data-variant="warning">Il y a quand même des choses à savoir lorsque l'on vient de bash... Regardez aux chapitre ci-dessous !</p>
+<p class="callout" data-variant="warning">Il y a quand même des choses à savoir lorsque l'on vient de bash... Regardez les chapitres ci-dessous !</p>
 
 
 <h3 id="fishshell_cmd_cdh">Nouvelle commande <code>cdh</code></h3>
 
-<p>Le shell Fish apporte plusieurs nouvelles commandes, mais je me sert particulièrement de <code>cdh</code> qui affiche l'historique des répertoires visités. Très pratique !</p>
+<p>Le shell Fish apporte plusieurs nouvelles commandes, mais je me sers particulièrement de <code>cdh</code> qui affiche l'historique des répertoires visités. Très pratique !</p>
 
 <figure>
     <a href="fishshell_cdh.webp">
@@ -209,13 +209,23 @@ Le mieux pour voir un étendu de ces fonctionnalités disponibles immédiatement
 
 <pre><code class="bash">export MY_VAR="my value"</code></pre>
 
-<p class="callout" data-variant="error">Cette commande ne fonctionne pas dans le shell Fish</p>
+<p class="callout" data-variant="error">La commande <code>export</code> n'est supportée que pour compatibilité<br>
+Cf <a href="https://fishshell.com/docs/current/cmds/export.html">export - compatibility function for exporting variables — fish-shell 4.9.3 documentation</a></p>
 
-<p>L'équivalent pour le shell Fish :</p>
+<div class="callout" data-variant="info">L'équivalent exact en fish est : 
+<pre><code class="bash">set -gx MY_VAR "my value"</code></pre>
+Cf <a href="https://fishshell.com/docs/current/cmds/set.html">set - display and change shell variables — fish-shell 4.9.3 documentation</a>
+</div>
+
+<div class="callout" data-variant="tip">
+En Fish on peut créer des variables universelles, qui sont partagées entre toutes les instances et disponibles même après reboot :
 
 <pre><code class="bash">set -U MY_VAR "my value"</code></pre>
 
-<p class="callout" data-variant="info">Voir la documentation Fish associée : <a href="https://fishshell.com/docs/current/tutorial.html#universal-variables">Universal Variables</a></p>
+Voir la documentation Fish associée : <a href="https://fishshell.com/docs/current/tutorial.html#universal-variables">Universal Variables</a>
+</div>
+
+<p class="callout" data-variant="info">Référence sur les variables dans la documentation : <a href="https://fishshell.com/docs/current/language.html#shell-variables">Shell variables</a></p>
 
 
 <h3 id="fishshell_python_venv">Virtual env Python</h3>
@@ -261,7 +271,7 @@ Exemple d'usage :</p>
 </p>
 
 <p class="callout" data-variant="tip">
-    Le dépôt contient de quoi installer très rapidement sous les shell bash, ZSH ou Fish !
+    Le dépôt contient de quoi installer très rapidement sous les shells bash, ZSH ou Fish !
 </p>
 
 
@@ -298,7 +308,7 @@ Exemple d'usage :</p>
 </figure>
 
 <p class="callout" data-variant="info">
-    A récupérer sur GitHub : <a href="https://github.com/deponian/logalize">deponian/logalize: Fast and extensible log colorizer Alternative to ccze</a>
+    À récupérer sur GitHub : <a href="https://github.com/deponian/logalize">deponian/logalize: Fast and extensible log colorizer Alternative to ccze</a>
 </p>
 
 
@@ -312,17 +322,17 @@ Exemple d'usage :</p>
 <p>Le terme barbare de <abbr title="Terminal User Interface">TUI</abbr> est lui bien décrit par la définition donnée sur <a href="https://fr.wikipedia.org/wiki/Environnement_en_mode_texte">la fiche Wikipedia :</a></p>
 
 <blockquote>
-<p>Un <b>environnement en mode texte</b> (<b>TUI</b>, de l'anglais «&nbsp;<i>Text User Interface</i>&nbsp;», «&nbsp;<i>Textual User Interface</i>&nbsp;» ou encore «<i>Terminal User Interface</i>&nbsp;» est un <a href="/wiki/R%C3%A9tronymie" title="Rétronymie">rétronyme</a> introduit dans le <a href="/wiki/Jargon_informatique" title="Jargon informatique">jargon informatique</a> après l'invention des <a href="/wiki/Environnements_graphiques" class="mw-redirect" title="Environnements graphiques">environnements graphiques</a> pour se distinguer des <a href="/wiki/Interface_en_ligne_de_commande" title="Interface en ligne de commande">interfaces en ligne de commande</a>. Ce type d'interface utilisateur occupe la totalité de l'écran comme les <a href="/wiki/Interface_graphique" title="Interface graphique">interfaces graphiques</a>, et n'est donc pas limité au traitement ligne par ligne comme les <a href="/wiki/Interface_en_ligne_de_commande" title="Interface en ligne de commande">CLI</a>.</p>
+<p>Un <b>environnement en mode texte</b> (<b>TUI</b>, de l'anglais «&nbsp;<i>Text User Interface</i>&nbsp;», «&nbsp;<i>Textual User Interface</i>&nbsp;» ou encore «&nbsp;<i>Terminal User Interface</i>&nbsp;») est un <a href="https://fr.wikipedia.org/wiki/R%C3%A9tronymie" title="Rétronymie">rétronyme</a> introduit dans le <a href="https://fr.wikipedia.org/wiki/Jargon_informatique" title="Jargon informatique">jargon informatique</a> après l'invention des <a href="https://fr.wikipedia.org/wiki/Environnements_graphiques" class="mw-redirect" title="Environnements graphiques">environnements graphiques</a> pour se distinguer des <a href="https://fr.wikipedia.org/wiki/Interface_en_ligne_de_commande" title="Interface en ligne de commande">interfaces en ligne de commande</a>. Ce type d'interface utilisateur occupe la totalité de l'écran comme les <a href="https://fr.wikipedia.org/wiki/Interface_graphique" title="Interface graphique">interfaces graphiques</a>, et n'est donc pas limité au traitement ligne par ligne comme les <a href="https://fr.wikipedia.org/wiki/Interface_en_ligne_de_commande" title="Interface en ligne de commande">CLI</a>.</p>
 
-<p>La navigation sur l'écran (ou le mouvement vers une ligne de données affichée ) s'effectue par des mouvements de curseur. L'emploi de <a href="/wiki/Caract%C3%A8res_semi-graphiques" title="Caractères semi-graphiques">caractères semi-graphiques</a> permet de dessiner des limites de colonne ou les bords d'un tableau, de souligner ou de faire clignoter le caractère actif (celui sur lequel se trouve le <a href="/wiki/Curseur_(interface)" title="Curseur (interface)">curseur</a>).</p>
+<p>La navigation sur l'écran (ou le mouvement vers une ligne de données affichée ) s'effectue par des mouvements de curseur. L'emploi de <a href="https://fr.wikipedia.org/wiki/Caract%C3%A8res_semi-graphiques" title="Caractères semi-graphiques">caractères semi-graphiques</a> permet de dessiner des limites de colonne ou les bords d'un tableau, de souligner ou de faire clignoter le caractère actif (celui sur lequel se trouve le <a href="https://fr.wikipedia.org/wiki/Curseur_(interface)" title="Curseur (interface)">curseur</a>).</p>
 
 <p>Ce type d'environnement s'avère très utile pour le développement d'applications sans besoins graphiques. Il est très économe en ressource mémoire (RAM).</p>
 </blockquote>
 
-<p class="callout" data-variant="info">Voici donc quelques exemples d'interfaces qui agrémentent efficacement le terminal, et dont je me sert au quotidien !</p>
+<p class="callout" data-variant="info">Voici donc quelques exemples d'interfaces qui agrémentent efficacement le terminal, et dont je me sers au quotidien !</p>
 
 <p class="callout" data-variant="tip">
-    Pour trouver d'autres outils TUI sympa, aller consulter le site de référence et notamment sa sélection "Tool of the Week" : <a href="https://terminaltrove.com/explore/?__cf_chl_f_tk=s5wSR3_VLLvZZ8GHg_T.LqDi4p_lODtKNt9R4iZz47Q-1783444723-1.0.1.1-BLwekVLo1XyQTg6v0E1XnEo66cRx1wQwwwA5n.QWFh4">Search and Explore Terminal Tools - Terminal Trove</a>
+    Pour trouver d'autres outils TUI sympas, aller consulter le site de référence et notamment sa sélection "Tool of the Week" : <a href="https://terminaltrove.com/explore/">Search and Explore Terminal Tools - Terminal Trove</a>
 </p>
 
 
@@ -343,18 +353,18 @@ Exemple d'usage :</p>
 </figure>
 
 <p class="callout" data-variant="info">
-    À récupérer sur GitHub : <a href="https://github.com/WhiteRoseLK/neossh">GitHub - WhiteRoseLK/neossh: An actively maintained fork and continuation of lazyssh by @Adembc · GitHub</a>
+    À récupérer sur GitHub : <a href="https://github.com/WhiteRoseLK/neossh">WhiteRoseLK/neossh: An actively maintained fork and continuation of lazyssh by @Adembc</a>
 </p>
 
 <p class="callout" data-variant="note">
-    Note de octobre 2026 : neossh est un fork de Lazy SSH (<a href="https://github.com/Adembc/lazyssh">Adembc/lazyssh: A terminal-based SSH manager inspired by lazydocker and k9s - Written in go</a>). Le fork a été créé car Lazy SSH n'avait plus d'activité depuis 1 an, et c'est toujours le cas... Et à contratio le développement de neossh est très actif !
+    Note d'octobre 2026 : neossh est un fork de Lazy SSH (<a href="https://github.com/Adembc/lazyssh">Adembc/lazyssh: A terminal-based SSH manager inspired by lazydocker and k9s - Written in go</a>). Le fork a été créé car Lazy SSH n'avait plus d'activité depuis 1 an, et c'est toujours le cas... Et a contrario le développement de neossh est très actif !
 </p>
 
 
 <h3 id="fzffish">fzf.fish</h3>
 
-<p>Un plugin très pratique au shell Fish ! Il apporte du fuzzy finder pour l'historique de commande, les chemins, fichiers, dans git, pour les id de processus.<br>
-Je me sert particulièrement de :</p>
+<p>Un plugin très pratique pour le shell Fish ! Il apporte du fuzzy finder pour l'historique de commande, les chemins, fichiers, dans git, pour les id de processus.<br>
+Je me sers particulièrement de :</p>
 
 <ul>
     <li>L'historique des commandes (qui s'ouvre comme d'habitude avec <kbd>Ctrl</kbd> + <kbd>R</kbd>)</li>

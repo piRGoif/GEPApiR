@@ -9,6 +9,25 @@ class GepapirChangelog {
     public static function getChangelogEntries()
     {
         return [
+            new ChangelogEntry('2026-12-03', '9.3.2', [
+                'ToC : titres principaux en gras pour une meilleure lisibilité',
+                'Corrections de prb de validation HTML',
+                'Informatique Linux VI : déplacement du contenu auparavant dans la page commandes',
+                'Informatique Linux commandes : revue de la page, compléments et corrections',
+                'Informatique Linux commandes : déplacement enchaînement commandes dans processus',
+                'Informatique Linux commandes : ajout exécution en parallèle de commandes',
+                'Informatique Linux commandes : redirections compléments',
+                'Informatique Linux commandes : ajout d\'une section sur la commande mv',
+                'Informatique Linux commandes : ajout d\'une section APT',
+                'Informatique Linux commandes : compléments grep',
+                'Informatique Linux commandes : processus ajout pgrep, kill et pkill',
+                'Informatique Linux commandes : serveur ajout ports ouverts',
+                'Informatique Linux commandes : ctrl+z et fg',
+                'Informatique Linux shell : revue de la page, compléments et corrections',
+                'Informatique Linux Gnome : revue de la page, compléments et corrections',
+                'Informatique CSS groupe : revue de la page, compléments et corrections',
+                'Informatique "HTML 5 : &lt;br&gt; ou &lt;br/&gt; ?" : revue de la page, compléments et corrections',
+            ]),
             new ChangelogEntry('2026-10-18', '9.2.1', [
                 'Informatique : "HTML 5 : &lt;br&gt; ou &lt;br/&gt; ?" petites corrections',
             ]),
