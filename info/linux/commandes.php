@@ -218,7 +218,7 @@ BASH
 </p>
 
 
-<h4>Déplacement répertoires / fichiers</h4>
+<h4 id="mv">Déplacement répertoires / fichiers</h4>
 
 <pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
 mv file1 file2 file3 file4 target_directory 
@@ -754,7 +754,7 @@ BASH
 );?></code></pre>
 
 
-<h3 id="background">Processus en arrière plan</h3>
+<h3 id="processus-background">Processus en arrière plan</h3>
 
 <p>Lors de l'exécution d'un programme long, on peut utiliser <kbd>Ctrl</kbd> + <kbd>Z</kbd> pour le suspendre (le met en pause et retourne au shell).</p>
 
