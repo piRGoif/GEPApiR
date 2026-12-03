@@ -1,6 +1,6 @@
 <?php ob_start('ob_gzhandler');
 $date_creation = "02/12/2026";
-$date_maj = "02/12/2026";
+$date_maj = "03/12/2026";
 
 // NAVIGATION
 $RelBasePath = "../../";
@@ -37,7 +37,7 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 
 
 
-<h2 id="impl">VI, VIM, NeoVim ?</h2>
+<h2 id="impl">VI, VIM, Neovim ?</h2>
 
 <p>Formé à VI pendant les études, je l'ai utilisé pendant des années (décennies ?). Mais en fait, j'ai fini par me poser la question d'utiliser d'autres éditeurs dont j'entendais les noms de plus en plus.</p>
 
@@ -45,17 +45,17 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 
 <dl>
     <dt><a href="https://fr.wikipedia.org/wiki/Vi">VI</a></dt>
-    <dd>L'ancètre, apparu en 1976 (!!)</dd>
+    <dd>L'ancêtre, apparu en 1976 (!!)</dd>
     <dt><a href="https://fr.wikipedia.org/wiki/Vim">VIM</a></dt>
     <dd>Clone apparu en 1991. Apporte principalement la coloration syntaxique et l'indentation automatique !<br>
     Pour plus de détails sur les différences, voir <a href="https://doc.fedora-fr.org/wiki/Diff%C3%A9rences_entre_vi_et_vim">Différences entre vi et vim — Documentation Fedora-Fr</a></dd>
-    <dt><a href="https://fr.wikipedia.org/wiki/Neovim">NeoVim</a></dt>
-    <dd>Tout récent (le site officiel a un tld en .io même ! :o) ), ce clone est apparu en 2014.<br>
+    <dt><a href="https://fr.wikipedia.org/wiki/Neovim">Neovim</a></dt>
+    <dd>Le plus jeune (le site officiel a un tld en .io même ! :o) ), ce clone est apparu en 2014.<br>
     La documentation du logiciel détaille les différences avec VIM : <a href="https://neovim.io/doc/user/vim_diff.html">Vim_diff - Neovim docs</a></dd>
 </dl>
 
 <p class="callout" data-variant="note">
-    Sur mon poste de travail j'utilise majoritairement des éditeurs ou IDE graphiques, et sur tous les serveurs que j'utilise VIM est présent à contrario de NeoVIM : c'est donc lui que j'utilise maintenant !
+    Sur mon poste de travail j'utilise majoritairement des éditeurs ou IDE graphiques, et sur tous les serveurs que j'utilise VIM est présent a contrario de Neovim : c'est donc lui que j'utilise maintenant !
 </p>
 
 <p class="callout" data-variant="info">
@@ -89,7 +89,7 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
     <li><strong>Copier / coller</strong>
         <ul>
             <li><kbd>y</kbd><kbd>y</kbd> ou <kbd>Y</kbd> yank line (copy)</li>
-            <li><kbd>3</kbd><kbd>y</kbd><kbd>y</kbd> copies de 3 lignes (courante + les 2 suivantes)</li>
+            <li><kbd>3</kbd><kbd>y</kbd><kbd>y</kbd> copie 3 lignes (courante + les 2 suivantes)</li>
             <li><kbd>d</kbd><kbd>d</kbd> couper la ligne courante (idem que la copie, ajouter un chiffre pour indiquer un nombre de lignes)</li>
             <li><kbd>p</kbd> paste after</li>
             <li><kbd>P</kbd> paste before</li>
@@ -101,21 +101,20 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
     </li>
     <li><strong>Divers</strong>
         <ul>
-            <li><kbd>d</kbd><kbd>d</kbd> remove line</li>
-            <li><kbd>:</kbd><kbd>e</kbd> reload file</li>
+            <li><kbd>:</kbd><kbd>e</kbd> reload file, <kbd>:</kbd><kbd>e</kbd><kbd>!</kbd> pour forcer s'il y a des modifications non sauvegardées</li>
             <li>Afficher les n° de ligne, en mode commande : <code>:set number</code>, et désactiver avec <code>:set nonumber</code></li>
         </ul>
     </li>
 </ul>
 
 <div class="callout" data-variant="note">
-    Il existe même des easters eggs dans VIM :
+    Il existe même des easter eggs dans VIM :
     <ul>
         <li><code>:help 42</code></li>
         <li><code>:Ni!</code></li>
         <li><code>:help bar</code></li>
     </ul>
-    Découvert grace à ce chouette billet du blog de Korben : <a href="https://lesjoiesducode.fr/easter-eggs-programmation-histoire">Les meilleurs easter eggs cachés dans vos langages et outils de développeurs</a>
+    Découverts grâce à ce chouette billet sur Les Joies du Code : <a href="https://lesjoiesducode.fr/easter-eggs-programmation-histoire">Les meilleurs easter eggs cachés dans vos langages et outils de développeurs</a>
 </div>
 
 
