@@ -24,6 +24,7 @@ class GepapirChangelog {
                 'Linux commandes : serveur ajout ports ouverts',
                 'Linux commandes : ctrl+z et fg',
                 'Linux shell : revue de la page, compléments et corrections',
+                'Linux Gnome : revue de la page, compléments et corrections',
             ]),
             new ChangelogEntry('2026-10-18', '9.2.1', [
                 'Informatique : "HTML 5 : &lt;br&gt; ou &lt;br/&gt; ?" petites corrections',
