@@ -9,7 +9,7 @@ class GepapirChangelog {
     public static function getChangelogEntries()
     {
         return [
-            new ChangelogEntry('2026-12-02', '9.3.1', [
+            new ChangelogEntry('2026-12-03', '9.3.2', [
                 'ToC : titres principaux en gras pour une meilleure lisibilité',
                 'Corrections de prb de validation HTML',
                 'Linux VI : déplacement du contenu auparavant dans la page commandes',
@@ -23,6 +23,7 @@ class GepapirChangelog {
                 'Linux commandes : processus ajout pgrep, kill et pkill',
                 'Linux commandes : serveur ajout ports ouverts',
                 'Linux commandes : ctrl+z et fg',
+                'Linux shell : revue de la page, compléments et corrections',
             ]),
             new ChangelogEntry('2026-10-18', '9.2.1', [
                 'Informatique : "HTML 5 : &lt;br&gt; ou &lt;br/&gt; ?" petites corrections',
