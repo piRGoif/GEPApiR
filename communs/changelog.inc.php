@@ -9,6 +9,9 @@ class GepapirChangelog {
     public static function getChangelogEntries()
     {
         return [
+            new ChangelogEntry('2026-12-12', '9.3.4', [
+                'Musiques : revue de la page, corrections',
+            ]),
             new ChangelogEntry('2026-12-03', '9.3.3', [
                 'Informatique Linux commandes : corrections d\'ancres de titres',
             ]),
