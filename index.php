@@ -66,7 +66,7 @@ d'intérêts, et en particulier la musique et le développement web.</p>
 <p>Vous constaterez que l'esthétique n'est pas du tout à la mode : c'est un choix
 délibéré, en souvenir de ce web ancien dont ce site est issu !<br>
 Cependant ces pages respectent les bonnes pratiques du web moderne (responsive design,
-sprites, minification/compression, ...) et sont valides <a href="http://www.w3.org/TR/html5/" title="Recommandations W3C pour HTML 5">HTML 5</a> et <a href="http://www.w3.org/Style/CSS/" title="W3C CSS HomePage">CSS 3</a>.</p>
+sprites, minification/compression, ...) et sont valides <a href="https://html.spec.whatwg.org/" title="HTML Living Standard">HTML 5</a> et <a href="https://www.w3.org/Style/CSS/" title="W3C CSS HomePage">CSS 3</a>.</p>
 
 <p id="w3clogo">
 <a href="http://validator.w3.org/check?uri=referer">

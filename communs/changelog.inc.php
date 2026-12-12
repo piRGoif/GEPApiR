@@ -10,6 +10,7 @@ class GepapirChangelog {
     {
         return [
             new ChangelogEntry('2026-12-12', '9.3.4', [
+                'Accueil : correction liens specs HTML et CSS',
                 'Musiques : revue de la page, corrections',
             ]),
             new ChangelogEntry('2026-12-03', '9.3.3', [
