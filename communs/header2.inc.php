@@ -8,7 +8,7 @@ Entête commun pages
 
 <script src="<?= $RelBasePath ?>communs/tools?v<?=GepapirChangelog::getCurrentVersion()?>"></script>
 <script>
-<? // Utilisation onDomReady https://github.com/tubalmartin/ondomready ?>
+<?php // Utilisation onDomReady https://github.com/tubalmartin/ondomready ?>
 onDomReady(writeCSSRespImg);
 onDomReady(addPermalinkToHeadings);
 </script>
@@ -39,6 +39,6 @@ HTML;
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/menu.inc.php');
 ?>

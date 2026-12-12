@@ -13,7 +13,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 ?>
 
 <h1>
-    <?
+    <?php
     require_once('../info_h1.inc');
     ?><br>
     Linux - Gnome trucs et astuces (configuration, applications, extensions)
@@ -21,13 +21,13 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 ?>
 
@@ -519,7 +519,7 @@ Le gestionnaire de mots de passe du système pourra les enregistrer pour vous !<
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

@@ -18,7 +18,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 <!-- Titre & intro - DEBUT -->
 <h1>
-<?
+<?php
 require_once('../info_h1.inc');
 ?>
 <br>
@@ -35,7 +35,7 @@ de pages sur le Web.</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
@@ -174,7 +174,7 @@ concurrent et évidemment non compatible...</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 
@@ -184,7 +184,7 @@ require_once($RelBasePath . 'communs/footer.inc.php');
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/menu.inc.php');
 ?>
 

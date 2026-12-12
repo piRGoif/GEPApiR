@@ -15,7 +15,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 <h1>
-    <?
+    <?php
     require_once('../info_h1.inc');
     ?>
     <br>
@@ -23,13 +23,8 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
-?>
-
-
-
-<?
 require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 ?>
 
@@ -149,7 +144,7 @@ HTML
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

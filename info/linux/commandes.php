@@ -13,7 +13,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 ?>
 
 <h1>
-    <?
+    <?php
     require_once('../info_h1.inc');
     ?><br>
     Linux - Commandes utiles
@@ -21,13 +21,13 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 ?>
 
@@ -117,7 +117,7 @@ require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 <p>Les commandes <code>head</code> et <code>tail</code> pour voir contenu en début ou fin de fichier. Par défaut, les 2 commandes affichent 10 lignes, pour changer ce nombre utiliser <code>-n &lt;nb_lignes></code> ou simplement <code>-&lt;nb_lignes></code> (ancienne syntaxe).<br>
 Le paramètre <code>f</code> permet de rafraichir en continu, pratique pour suivre un log par exemple !</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 tail -2000f wildfly/standalone/log/server.log
 tail -2000f wildfly/standalone/log/server.log | grep "fr.mycompany.product."
 
@@ -139,7 +139,7 @@ BASH
 
 <h4>Redirections</h4>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 echo "Hello world" > fichier.txt  # écrase
 echo "Ligne 2" >> fichier.txt     # ajoute à la fin (append)
 
@@ -159,7 +159,7 @@ BASH
 
 <h4>Liste fichiers</h4>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 ls -lh
 # ls -l = ll (long listing)
 # h = human readable : tailles en Ko, Mo, Go
@@ -172,7 +172,7 @@ BASH
 
 <h4 id="comptage">Comptage</h4>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 <commande> | wc -l # l = nombre de lignes
 BASH
 );?></code></pre>
@@ -182,7 +182,7 @@ BASH
 
 <p>Avec la commande <code>tree</code> on peut afficher le contenu d'une arborescence</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 tree -adugph ~/Documents/logs | less
 # a = all
 # d = uniquement répertoire
@@ -203,7 +203,7 @@ BASH
 
 <h4>Copie répertoire</h4>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 cp -r /my_directory <target>
 
 cp -a source/. destination
@@ -220,7 +220,7 @@ BASH
 
 <h4 id="mv">Déplacement répertoires / fichiers</h4>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 mv file1 file2 file3 file4 target_directory 
 mv *.jpg *.png target_directory 
 
@@ -243,7 +243,7 @@ BASH
 
 <p>Création lien symbolique :</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 ln -s target_directory symlink_name
 # s = lien symbolique plutôt que physique
 # target_directory = relatif à l'emplacement de symlink
@@ -260,7 +260,7 @@ BASH
 
 <h3 id="permissions">Permissions</h3>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 chmod +wx <fichier> # ajout à tous droits d'écriture et exécution
 # options possibles :
 # u = user (propriétaire)
@@ -286,7 +286,7 @@ BASH
 
 <p>Et d'autres commandes utiles :</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 history     # historique des commandes
 cd -        # bascule sur le répertoire précédent
 cd $OLDPWD  # idem mais avec var d'env
@@ -314,7 +314,7 @@ BASH
 
 <h3 id="grep">Grep : trouver avec le contenu des fichiers</h3>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 grep "<chaine>" <sources_sep_space>
 grep -l "<chaine>" <file>
 grep -rnC 3 "<chaine>" <dir>
@@ -388,7 +388,7 @@ BASH
     <li><code>exec</code> : lance une commande pour chaque fichier trouvé
 </ul>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 find /my_directory -mtime -7  # modifiés il y a moins de 7 jours
 find /my_directory -mtime +7  # modifiés il y a plus de 7 jours
 find /my_directory -mtime 7   # modifiés il y a 7 jours
@@ -422,7 +422,7 @@ BASH
 
 <h3>Info fichiers</h3>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 stat <fichier> # infos dont le type (fichier, répertoire, symlink), les dates, ...
 BASH
 );?></code></pre>
@@ -440,7 +440,7 @@ df -h /my_directory
 
 <p>Espace occupé dans les différents sous-répertoires, avec total :</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 du -sch *
 du -sch dir1/ dir2/ dir3/
 du -sch * --exclude=my_directory
@@ -467,7 +467,7 @@ BASH
     
 <p>Tâches de nettoyage à effectuer régulièrement :</p>
     
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 # 1️⃣ vérifier le volume de logs !
 du -sh /var/log
 
@@ -511,7 +511,7 @@ BASH
 
 <p class="callout" data-variant="warning">Par défaut la commande gzip va supprimer le fichier source en fin de traitement</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 gzip fichier_source.log # supprime fichier_source.log et génère fichier_source.log.gz
 gzip -9 <fichier>
 # 1..9 : niveau de compression, 9 pour le max, défaut 6
@@ -529,7 +529,7 @@ BASH
 
 <p>Création d'une archive tar compressée :</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 tar -czvf <dest>.tar.gz <source>
 # c = create
 # z = ajoute la compression gzip
@@ -542,14 +542,14 @@ BASH
 
 <p>Pour un fichier zip :</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 unzip file.zip -d my_directory
 BASH
 );?></code></pre>
 
 <p>Pour des <code>.gz</code> :</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 gzip -d file.gz
 # d = extrait (identique à gunzip)
 gunzip file.gz
@@ -566,7 +566,7 @@ BASH
 
 <p>Extraction d'un <code>.tar.gz</code> :</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 tar -xvf <archive>
 # x = extrait une archive
 BASH
@@ -591,7 +591,7 @@ BASH
 
 <p>L'utilitaire SCP permet de transférer des fichiers à une machine sur laquelle on a un accès SSH.</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 # ⬆️ Sens montant
 scp /file/to/send username@remote:/where/to/put/remotely
 scp -P 10022 <file> myuser@mymachine.fr:/tmp 
@@ -617,7 +617,7 @@ BASH
 
 <p>De son côté rsync est un utilitaire de... synchronisation, comme son nom l'indique !</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 rsync -e "ssh -p 10022" -avnz <source> <dest>
 # -e : remote shell program to use (permet de spécifier un port ssh différent)
 # a = archive (récursif, liens, droits, dates, propriétaires, ...)
@@ -637,7 +637,7 @@ BASH
 
 <h3 id="daemon">Daemon</h3>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 sudo systemctl disable mariadb # arrête le démarrage automatique au boot de la machine
 sudo systemctl stop mariadb apache2
 sudo systemctl start mariadb apache2
@@ -648,7 +648,7 @@ BASH
 
 <h3 id="apt">APT</h3>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 apt update  # vérifie les maj disponibles sur les dépôts configurés
 apt list --upgradable
 apt upgrade # lance les maj disponibles
@@ -664,7 +664,7 @@ BASH
 
 <h3 id="ports">Ports ouverts</h3>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 netstat -tulpn             
 # t = TCP
 # u = UDP
@@ -725,7 +725,7 @@ sudo iotop # idem pour les I/O !
 
 <p>Particulièrement utile dans un Dockerfile ou pour une CI !</p>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 commande &                            # 😴 lance en arrière plan
 commande1 & commande2 & commande3     # 🔃 lancement en parallèle
 commande1 && commande2 && commande3   # 🛑 chaîne plusieurs commandes, arrêt si erreur
@@ -740,7 +740,7 @@ BASH
 
 <h3 id="kill">Terminer un processus</h3>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 pgrep my_processus      # retourne le PID depuis le nom de processus
 pgrep -a my_processus   # donne la ligne de commande complète
 pgrep -af my_processus  # matche sur la ligne de commande complète
@@ -775,7 +775,7 @@ BASH
 
 <h3 id="docker">Docker</h3>
 
-<pre><code class="bash"><?echo htmlspecialchars(<<<'BASH'
+<pre><code class="bash"><?= htmlspecialchars(<<<'BASH'
 docker logs -f <nom_container>
     
 docker exec -ti <nom_container> bash
@@ -839,7 +839,7 @@ BASH
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

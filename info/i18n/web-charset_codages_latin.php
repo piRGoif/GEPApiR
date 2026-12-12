@@ -18,7 +18,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 <!-- Titre & intro - DEBUT -->
 <h1>
-<?
+<?php
 require_once('../info_h1.inc');
 ?>
 <br>
@@ -31,7 +31,7 @@ utiliser ? Voici un petit tour d'horizon pour pouvoir faire son choix.</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
@@ -184,7 +184,7 @@ utilisable largement avant <abbr>Iso</abbr> Latin-9 !</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 
@@ -194,7 +194,7 @@ require_once($RelBasePath . 'communs/footer.inc.php');
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/menu.inc.php');
 ?>
 

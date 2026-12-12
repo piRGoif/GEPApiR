@@ -15,7 +15,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 <h1>
-<?
+<?php
 require_once('../info_h1.inc');
 ?>
 <br>
@@ -24,13 +24,8 @@ pré-processeurs, variables)</h1>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
-?>
-
-
-
-<?
 require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 ?>
 
@@ -66,7 +61,7 @@ besoin naturel de factorisation.</p>
 <p>On peut grouper plusieurs sélecteurs ensemble en les séparant par des
 virgules :</p>
 
-<pre><code class="css"><?echo htmlspecialchars(<<<'CSS'
+<pre><code class="css"><?= htmlspecialchars(<<<'CSS'
 .class1, .class2, #foobar, ...
 {
 ...
@@ -81,7 +76,7 @@ CSS
 
 <p>En <abbr>(x)HTML</abbr>, on peut préciser plusieurs classes sur un élément donné :</p>
 
-<pre><code class="html"><?echo htmlspecialchars(<<<'HTML'
+<pre><code class="html"><?= htmlspecialchars(<<<'HTML'
 <p id="foobar" class="class1 class2">
 HTML
 );?></code></pre>
@@ -232,7 +227,7 @@ HTML
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

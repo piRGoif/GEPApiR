@@ -14,7 +14,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 <h1>
-<?
+<?php
 require_once('../info_h1.inc');
 ?><br>
 Liens : option "ouverture dans une nouvelle fenêtre"
@@ -22,7 +22,7 @@ Liens : option "ouverture dans une nouvelle fenêtre"
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
@@ -97,7 +97,7 @@ HTML
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

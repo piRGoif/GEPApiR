@@ -15,7 +15,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 <h1>
-<?
+<?php
 require_once('../info_h1.inc');
 ?>
 <br>
@@ -30,13 +30,8 @@ que des carrés, etc etc (...)</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
-?>
-
-
-
-<?
 require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 ?>
 
@@ -321,7 +316,7 @@ de Alan J Flavell. D'ailleurs, on retourne s'y plonger de ce pas...</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 
@@ -331,7 +326,7 @@ require_once($RelBasePath . 'communs/footer.inc.php');
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/menu.inc.php');
 ?>
 

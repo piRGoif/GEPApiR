@@ -13,14 +13,14 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 <h1>
-<?
+<?php
 require_once('zicmue_h1.inc');
 ?>
 </h1>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
@@ -314,7 +314,7 @@ Actuellement (rentrée 2025), j'ai l'immense plaisir de jouer avec :</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

@@ -15,7 +15,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 <h1>
-<?
+<?php
 require_once('../info_h1.inc');
 ?><br>
 Responsive design
@@ -23,13 +23,8 @@ Responsive design
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
-?>
-
-
-
-<p?
 require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 ?>
 
@@ -329,7 +324,7 @@ onDomReady(writeCSSRespImg);
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

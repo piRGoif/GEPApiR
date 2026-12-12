@@ -20,12 +20,12 @@ require_once($RelBasePath . 'communs/changelog.inc.php');
 
 
 
-<? // Pour responsive design : http://www.w3.org/TR/mwabp/#bp-viewport ?>
+<?php // Pour responsive design : http://www.w3.org/TR/mwabp/#bp-viewport ?>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 
 
-<?
+<?php
 /****
  * Favicon
  *   Générateur http://realfavicongenerator.net/

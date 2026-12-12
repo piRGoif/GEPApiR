@@ -15,7 +15,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 <h1>
-<?
+<?php
 require_once('../info_h1.inc');
 ?><br>
 Table des matières (TOC) dynamique
@@ -23,13 +23,8 @@ Table des matières (TOC) dynamique
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
-?>
-
-
-
-<?
 require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 ?>
 
@@ -204,7 +199,7 @@ transition: margin 400ms ease-out;
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

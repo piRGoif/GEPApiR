@@ -19,7 +19,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 <!-- Titre & intro - DEBUT -->
 <h1>
-<?
+<?php
 require_once('../info_h1.inc');
 ?>
 <br>
@@ -32,7 +32,7 @@ est dans le domaine de l'internationalisation...</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
@@ -179,7 +179,7 @@ le principe a été repris à de nombreux endroits. Et c'est le cas en HTTP.</dd
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 
@@ -189,7 +189,7 @@ require_once($RelBasePath . 'communs/footer.inc.php');
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/menu.inc.php');
 ?>
 

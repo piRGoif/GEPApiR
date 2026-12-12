@@ -17,7 +17,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 <!-- Titre & intro - DEBUT -->
 <h1>
-<?
+<?php
 require_once('zicmue_h1.inc');
 ?>
 <br>

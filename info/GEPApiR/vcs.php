@@ -13,7 +13,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 <h1>
-    <?
+    <?php
     require_once('../info_h1.inc');
     ?><br>
     Suivi de version et publication
@@ -21,7 +21,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
@@ -95,7 +95,7 @@ Et puis plus tard, envoyer sur GitHub !</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

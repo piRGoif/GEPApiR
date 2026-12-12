@@ -14,7 +14,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 <h1>
-<?
+<?php
 require_once('../info_h1.inc');
 ?><br>
 Outils pour le concepteur de site personnel (et plus)
@@ -24,13 +24,13 @@ Outils pour le concepteur de site personnel (et plus)
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 ?>
 
@@ -152,7 +152,7 @@ ces limitations : <a href="http://www.goodsync.com/how-it-works/free-vs-pro">Goo
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

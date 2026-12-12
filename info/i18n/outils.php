@@ -19,7 +19,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 <!-- Titre & intro - DEBUT -->
 <h1>
-<?
+<?php
 require_once('../info_h1.inc');
 ?>
 <br>
@@ -29,7 +29,7 @@ Outils & docs</h1>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
@@ -150,7 +150,7 @@ d'internationalisation.</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 
@@ -160,7 +160,7 @@ require_once($RelBasePath . 'communs/footer.inc.php');
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/menu.inc.php');
 ?>
 

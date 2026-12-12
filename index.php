@@ -115,7 +115,7 @@ Ci dessous les dernières mises à jour sur le site :
     Elles sont également <a href="rss.php">disponibles en RSS <img src="images/feed-icon.gif" alt="RSS feed icon"></a> !
 </p>
 
-<?
+<?php
 /****
 <dt>TODO</dt>
 <dd>

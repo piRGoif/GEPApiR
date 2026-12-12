@@ -13,7 +13,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 ?>
 
 <h1>
-    <?
+    <?php
     require_once('../info_h1.inc');
     ?><br>
     Linux - Personnalisation du shell
@@ -21,13 +21,13 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/toc/toc-html.inc.html');
 ?>
 
@@ -401,7 +401,7 @@ Je me sers particulièrement de :</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 

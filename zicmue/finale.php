@@ -14,7 +14,7 @@ require_once($RelBasePath . 'communs/header2.inc.php');
 
 
 <h1>
-<?
+<?php
 require_once('zicmue_h1.inc');
 ?>
 <br>
@@ -24,7 +24,7 @@ Finale</h1>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/dates.inc.php');
 ?>
 
@@ -135,7 +135,7 @@ appliquer sur la bonne couche, cad la couche 2) :</p>
 
 
 
-<?
+<?php
 require_once($RelBasePath . 'communs/footer.inc.php');
 ?>
 
